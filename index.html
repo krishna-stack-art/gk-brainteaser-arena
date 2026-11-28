@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🧠 GK & Brainteaser Arena</title>
+  <style>
+    :root {
+      --bg: #070b18;
+      --card: rgba(15, 23, 42, 0.86);
+      --border: rgba(129, 140, 248, 0.28);
+      --indigo: #818cf8;
+      --cyan: #38bdf8;
+      --green: #22c55e;
+      --rose: #f43f5e;
+      --amber: #f59e0b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--text); padding: 22px 14px;
+      background:
+        radial-gradient(circle at 18% 18%, rgba(129, 140, 248, 0.2), transparent 42%),
+        radial-gradient(circle at 82% 80%, rgba(56, 189, 248, 0.15), transparent 45%),
+        var(--bg);
+      display: flex; justify-content: center; align-items: flex-start;
+    }
+    .wrap { max-width: 760px; width: 100%; }
+    .top-bar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 12px; background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 18px 22px; margin-bottom: 18px;
+    }
+    .top-bar h1 {
+      margin: 0; font-size: 22px;
+      background: linear-gradient(90deg, #818cf8, #38bdf8, #4ade80);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .top-bar p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+    .stats { display: flex; gap: 10px; }
+    .pill {
+      background: #0b1224; border: 1px solid #334155; padding: 7px 13px;
+      border-radius: 999px; font-size: 12.5px; font-weight: 700;
+    }
+    .pill span { color: var(--cyan); }
+
+    .mode-switch {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px;
+    }
+    .mode-btn {
+      padding: 12px; border-radius: 14px; border: 1px solid #334155;
+      background: var(--card); color: #cbd5e1; font-weight: 700; font-size: 14px;
+      cursor: pointer; transition: 0.2s;
+    }
+    .mode-btn.active {
+      background: linear-gradient(135deg, #4f46e5, #0284c7);
+      color: #fff; border-color: transparent;
+    }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 24px; box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
+    }
+    .q-tag {
+      display: inline-block; font-size: 11.5px; font-weight: 700;
+      color: var(--indigo); background: rgba(129, 140, 248, 0.14);
+      padding: 4px 10px; border-radius: 6px; margin-bottom: 10px;
+    }
+    .q-text { font-size: 18px; font-weight: 700; line-height: 1.45; margin: 0 0 18px; }
+    .options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 560px) { .options { grid-template-columns: 1fr; } }
+    .opt-btn {
+      text-align: left; padding: 13px 15px; border-radius: 12px;
+      border: 1px solid #334155; background: #090f20; color: #f8fafc;
+      font-size: 14px; cursor: pointer; transition: 0.18s;
+    }
+    .opt-btn:hover { border-color: var(--cyan); }
+    .opt-btn.correct {
+      background: rgba(34, 197, 94, 0.2); border-color: var(--green); color: #86efac;
+    }
+    .opt-btn.wrong {
+      background: rgba(244, 63, 94, 0.2); border-color: var(--rose); color: #fda4af;
+    }
+
+    .seq-box {
+      font-size: 22px; font-weight: 800; letter-spacing: 2px;
+      background: #090f20; border: 1px solid #334155; border-radius: 14px;
+      padding: 16px; text-align: center; color: var(--cyan); margin-bottom: 16px;
+    }
+    .input-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .ans-input {
+      flex: 1; min-width: 160px; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid #334155; background: #090f20; color: #fff; font-size: 15px;
+    }
+    .action-btn {
+      padding: 12px 18px; border-radius: 12px; border: none;
+      background: linear-gradient(90deg, #818cf8, #38bdf8); color: #050a18;
+      font-weight: 800; font-size: 14px; cursor: pointer;
+    }
+    .ghost-btn {
+      padding: 12px 14px; border-radius: 12px; border: 1px solid #475569;
+      background: transparent; color: #cbd5e1; font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .feedback {
+      margin-top: 16px; padding: 13px 15px; border-radius: 12px;
+      font-size: 13.5px; line-height: 1.5; display: none;
+    }
+    .footer-row {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 20px; padding-top: 14px; border-top: 1px solid #1e293b;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar">
+      <div>
+        <h1>🧠 GK & Brainteaser Arena</h1>
+        <p>National Parks GK aur Number Sequence puzzles — jab answer dein tab result aayega</p>
+      </div>
+      <div class="stats">
+        <div class="pill">Score: <span id="scoreVal">0</span></div>
+        <div class="pill">Streak: <span id="streakVal">0</span></div>
+      </div>
+    </div>
+
+    <div class="mode-switch">
+      <button class="mode-btn active" id="btnGk" onclick="switchMode('gk')">🌿 National Parks & GK</button>
+      <button class="mode-btn" id="btnBrain" onclick="switchMode('brain')">🔢 Sequence Brainteaser</button>
+    </div>
+
+    <!-- GK / NATIONAL PARKS CARD -->
+    <div class="card" id="gkCard">
+      <div class="q-tag" id="gkTag">Indian National Parks & GK</div>
+      <h2 class="q-text" id="gkQuestion"></h2>
+      <div class="options" id="gkOptions"></div>
+      <div class="feedback" id="gkFeedback"></div>
+      <div class="footer-row">
+        <span style="font-size:12.5px; color:#94a3b8;" id="gkProgress"></span>
+        <button class="action-btn" onclick="nextGk()">Agla Sawaal →</button>
+      </div>
+    </div>
+
+    <!-- BRAINTEASER CARD -->
+    <div class="card hidden" id="brainCard">
+      <div class="q-tag">Number & Logic Pattern</div>
+      <h2 class="q-text">Is sequence mein agla number kya aayega?</h2>
+      <div class="seq-box" id="seqDisplay"></div>
+      <div class="input-row">
+        <input type="number" class="ans-input" id="seqInput" placeholder="Apna jawab likhein..." />
+        <button class="action-btn" onclick="checkSeq()">Check Answer</button>
+        <button class="ghost-btn" onclick="showHint()">💡 Hint</button>
+      </div>
+      <div class="feedback" id="brainFeedback"></div>
+      <div class="footer-row">
+        <span style="font-size:12.5px; color:#94a3b8;">Pattern logic samjhein aur solve karein</span>
+        <button class="action-btn" onclick="newPuzzle()">Nayi Puzzle →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let score = 0;
+    let streak = 0;
+    let gkIndex = 0;
+    let answeredGk = false;
+    let currentPuzzle = null;
+
+    const gkQuestions = [
+      {
+        tag: "National Parks • Uttarakhand",
+        q: "Jim Corbett National Park kis rajya mein sthit hai aur yeh kis jaanwar ke liye famous hai?",
+        opts: [
+          "Uttarakhand • Bengal Tiger",
+          "Rajasthan • Asiatic Lion",
+          "Assam • One-Horned Rhino",
+          "Gujarat • Wild Ass"
+        ],
+        ans: 0,
+        exp: "Jim Corbett National Park Uttarakhand mein hai aur Project Tiger ke tahat Bengal Tiger ke liye jaana jata hai."
+      },
+      {
+        tag: "National Parks • Assam",
+        q: "Kaziranga National Park mukhya roop se kis ke liye prasiddh hai?",
+        opts: [
+          "Snow Leopard",
+          "One-Horned Rhinoceros (Ek-Singha Gainda)",
+          "Olive Ridley Turtle",
+          "Hangul Deer"
+        ],
+        ans: 1,
+        exp: "Kaziranga National Park (Assam) duniya mein One-Horned Rhinoceros ki sabse badi aabadi ke liye famous hai."
+      },
+      {
+        tag: "National Parks • Gujarat",
+        q: "Gir National Park kis ke akela natural habitat (praakritik aawaas) hone ke liye jaana jata hai?",
+        opts: [
+          "Asiatic Lion (Babbar Sher)",
+          "Red Panda",
+          "Nilgiri Tahr",
+          "Great Indian Bustard"
+        ],
+        ans: 0,
+        exp: "Gujarat ka Gir Forest National Park Asiatic Lion ka ekmatra praakritik aawaas hai."
+      },
+      {
+        tag: "National Parks • Madhya Pradesh",
+        q: "Kanha aur Bandhavgarh National Parks kis rajya mein aate hain?",
+        opts: [
+          "Madhya Pradesh",
+          "Maharashtra",
+          "Odisha",
+          "Karnataka"
+        ],
+        ans: 0,
+        exp: "Kanha, Bandhavgarh, Pench aur Satpura — yeh sabhi Madhya Pradesh ke famous National Parks hain."
+      },
+      {
+        tag: "General Studies • Five-Year Plans",
+        q: "Bharat ki Pehli Panchvarshiya Yojana (First Five-Year Plan, 1951–1956) ka mukhya focus kis par tha?",
+        opts: [
+          "Heavy Industries & Steel",
+          "Agriculture (Krishi) & Irrigation",
+          "Information Technology",
+          "Space Exploration"
+        ],
+        ans: 1,
+        exp: "First Five-Year Plan (Harrod-Domar model par aadharit) ka main focus Agriculture aur sinchai (irrigation) par tha."
+      }
+    ];
+
+    const puzzles = [
+      { seq: "2, 6, 12, 20, 30, ?", ans: 42, hint: "Har step mein +4, +6, +8, +10... jud raha hai (ya n × (n+1)).", exp: "2(+4)6(+6)12(+8)20(+10)30(+12) = 42." },
+      { seq: "3, 9, 27, 81, ?", ans: 243, hint: "Har agla number pichhle number ka 3 guna (×3) hai.", exp: "81 × 3 = 243." },
+      { seq: "1, 4, 9, 16, 25, ?", ans: 36, hint: "Yeh natural numbers ke squares (1², 2², 3²...) hain.", exp: "6² = 36." },
+      { seq: "5, 11, 23, 47, ?", ans: 95, hint: "Pichhle number ko 2 se guna karke +1 joda gaya hai.", exp: "(47 × 2) + 1 = 95." },
+      { seq: "100, 91, 82, 73, ?", ans: 64, hint: "Har baar 9 kam ho raha hai.", exp: "73 - 9 = 64." }
+    ];
+
+    function updateStats() {
+      document.getElementById('scoreVal').innerText = score;
+      document.getElementById('streakVal').innerText = streak;
+    }
+
+    function switchMode(m) {
+      document.getElementById('btnGk').classList.toggle('active', m === 'gk');
+      document.getElementById('btnBrain').classList.toggle('active', m === 'brain');
+      document.getElementById('gkCard').classList.toggle('hidden', m !== 'gk');
+      document.getElementById('brainCard').classList.toggle('hidden', m !== 'brain');
+      if (m === 'brain' && !currentPuzzle) newPuzzle();
+    }
+
+    function renderGk() {
+      answeredGk = false;
+      const item = gkQuestions[gkIndex % gkQuestions.length];
+      document.getElementById('gkTag').innerText = item.tag;
+      document.getElementById('gkQuestion').innerText = item.q;
+      document.getElementById('gkProgress').innerText = `Sawaal ${(gkIndex % gkQuestions.length) + 1} of ${gkQuestions.length}`;
+
+      const fb = document.getElementById('gkFeedback');
+      fb.style.display = 'none';
+
+      const optContainer = document.getElementById('gkOptions');
+      optContainer.innerHTML = '';
+      item.opts.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn';
+        btn.innerText = optText;
+        btn.onclick = () => selectGkOption(idx, btn, item);
+        optContainer.appendChild(btn);
+      });
+    }
+
+    function selectGkOption(idx, btn, item) {
+      if (answeredGk) return;
+      answeredGk = true;
+
+      const allBtns = document.querySelectorAll('#gkOptions .opt-btn');
+      allBtns.forEach((b, i) => {
+        if (i === item.ans) b.classList.add('correct');
+      });
+
+      const fb = document.getElementById('gkFeedback');
+      fb.style.display = 'block';
+      if (idx === item.ans) {
+        score += 10;
+        streak += 1;
+        fb.style.background = 'rgba(34, 197, 94, 0.14)';
+        fb.style.border = '1px solid rgba(34, 197, 94, 0.4)';
+        fb.style.color = '#86efac';
+        fb.innerText = '✅ Sahi Jawaab! (+10) — ' + item.exp;
+      } else {
+        btn.classList.add('wrong');
+        streak = 0;
+        fb.style.background = 'rgba(244, 63, 94, 0.14)';
+        fb.style.border = '1px solid rgba(244, 63, 94, 0.4)';
+        fb.style.color = '#fda4af';
+        fb.innerText = '❌ Galat Jawaab. — ' + item.exp;
+      }
+      updateStats();
+    }
+
+    function nextGk() {
+      gkIndex += 1;
+      renderGk();
+    }
+
+    function newPuzzle() {
+      const idx = Math.floor(Math.random() * puzzles.length);
+      currentPuzzle = puzzles[idx];
+      document.getElementById('seqDisplay').innerText = currentPuzzle.seq;
+      document.getElementById('seqInput').value = '';
+      const fb = document.getElementById('brainFeedback');
+      fb.style.display = 'none';
+    }
+
+    function showHint() {
+      if (!currentPuzzle) return;
+      const fb = document.getElementById('brainFeedback');
+      fb.style.display = 'block';
+      fb.style.background = 'rgba(245, 158, 11, 0.14)';
+      fb.style.border = '1px solid rgba(245, 158, 11, 0.4)';
+      fb.style.color = '#fcd34d';
+      fb.innerText = '💡 Hint: ' + currentPuzzle.hint;
+    }
+
+    function checkSeq() {
+      if (!currentPuzzle) return;
+      const raw = document.getElementById('seqInput').value.trim();
+      const fb = document.getElementById('brainFeedback');
+      fb.style.display = 'block';
+
+      if (raw === '') {
+        fb.style.background = 'rgba(56, 189, 248, 0.14)';
+        fb.style.border = '1px solid rgba(56, 189, 248, 0.4)';
+        fb.style.color = '#bae6fd';
+        fb.innerText = 'ℹ Pehle box mein apna number likhein, phir Check Answer dabayein.';
+        return;
+      }
+
+      const val = Number(raw);
+      if (val === currentPuzzle.ans) {
+        score += 15;
+        streak += 1;
+        fb.style.background = 'rgba(34, 197, 94, 0.14)';
+        fb.style.border = '1px solid rgba(34, 197, 94, 0.4)';
+        fb.style.color = '#86efac';
+        fb.innerText = '🎉 Bilkul Sahi! (+15) — ' + currentPuzzle.exp;
+      } else {
+        streak = 0;
+        fb.style.background = 'rgba(244, 63, 94, 0.14)';
+        fb.style.border = '1px solid rgba(244, 63, 94, 0.4)';
+        fb.style.color = '#fda4af';
+        fb.innerText = '❌ Sahi nahi hai. Logic: ' + currentPuzzle.exp;
+      }
+      updateStats();
+    }
+
+    renderGk();
+  </script>
+</body>
+</html>
