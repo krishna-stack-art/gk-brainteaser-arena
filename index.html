@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🧠 GK & Brainteaser Arena</title>
+  <title>🧠 GK & Brainteaser Arena — 50+50 Test Mode</title>
   <style>
     :root {
       --bg: #070b18;
-      --card: rgba(15, 23, 42, 0.86);
-      --border: rgba(129, 140, 248, 0.28);
-      --indigo: #818cf8;
+      --card: rgba(15, 23, 42, 0.9);
+      --border: rgba(56, 189, 248, 0.24);
       --cyan: #38bdf8;
+      --blue: #3b82f6;
       --green: #22c55e;
       --rose: #f43f5e;
       --amber: #f59e0b;
@@ -21,32 +21,32 @@
     body {
       margin: 0; min-height: 100vh; color: var(--text); padding: 22px 14px;
       background:
-        radial-gradient(circle at 18% 18%, rgba(129, 140, 248, 0.2), transparent 42%),
-        radial-gradient(circle at 82% 80%, rgba(56, 189, 248, 0.15), transparent 45%),
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.16), transparent 42%),
+        radial-gradient(circle at 85% 80%, rgba(59, 130, 246, 0.14), transparent 45%),
         var(--bg);
       display: flex; justify-content: center; align-items: flex-start;
     }
-    .wrap { max-width: 760px; width: 100%; }
+    .wrap { max-width: 800px; width: 100%; }
+
     .top-bar {
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
       gap: 12px; background: var(--card); border: 1px solid var(--border);
-      border-radius: 18px; padding: 18px 22px; margin-bottom: 18px;
+      border-radius: 18px; padding: 18px 22px; margin-bottom: 16px;
     }
     .top-bar h1 {
       margin: 0; font-size: 22px;
-      background: linear-gradient(90deg, #818cf8, #38bdf8, #4ade80);
+      background: linear-gradient(90deg, #38bdf8, #4ade80);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
     .top-bar p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
-    .stats { display: flex; gap: 10px; }
     .pill {
-      background: #0b1224; border: 1px solid #334155; padding: 7px 13px;
-      border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      background: #0b1224; border: 1px solid #334155; padding: 7px 14px;
+      border-radius: 999px; font-size: 12.5px; font-weight: 700; color: #cbd5e1;
     }
     .pill span { color: var(--cyan); }
 
     .mode-switch {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px;
     }
     .mode-btn {
       padding: 12px; border-radius: 14px; border: 1px solid #334155;
@@ -54,7 +54,7 @@
       cursor: pointer; transition: 0.2s;
     }
     .mode-btn.active {
-      background: linear-gradient(135deg, #4f46e5, #0284c7);
+      background: linear-gradient(135deg, #0284c7, #2563eb);
       color: #fff; border-color: transparent;
     }
 
@@ -62,12 +62,17 @@
       background: var(--card); border: 1px solid var(--border);
       border-radius: 20px; padding: 24px; box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5);
     }
-    .q-tag {
-      display: inline-block; font-size: 11.5px; font-weight: 700;
-      color: var(--indigo); background: rgba(129, 140, 248, 0.14);
-      padding: 4px 10px; border-radius: 6px; margin-bottom: 10px;
+    .q-header-line {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 10px; font-size: 13px; color: var(--muted);
+    }
+    .q-num-badge {
+      background: rgba(56, 189, 248, 0.15); color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 4px 11px; border-radius: 999px; font-weight: 800; font-size: 13px;
     }
     .q-text { font-size: 18px; font-weight: 700; line-height: 1.45; margin: 0 0 18px; }
+
     .options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     @media (max-width: 560px) { .options { grid-template-columns: 1fr; } }
     .opt-btn {
@@ -76,11 +81,12 @@
       font-size: 14px; cursor: pointer; transition: 0.18s;
     }
     .opt-btn:hover { border-color: var(--cyan); }
-    .opt-btn.correct {
-      background: rgba(34, 197, 94, 0.2); border-color: var(--green); color: #86efac;
-    }
-    .opt-btn.wrong {
-      background: rgba(244, 63, 94, 0.2); border-color: var(--rose); color: #fda4af;
+    .opt-btn.selected {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--cyan);
+      color: #e0f2fe;
+      font-weight: 700;
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35);
     }
 
     .seq-box {
@@ -88,28 +94,73 @@
       background: #090f20; border: 1px solid #334155; border-radius: 14px;
       padding: 16px; text-align: center; color: var(--cyan); margin-bottom: 16px;
     }
-    .input-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .input-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
     .ans-input {
-      flex: 1; min-width: 160px; padding: 12px 14px; border-radius: 12px;
+      flex: 1; min-width: 180px; padding: 12px 14px; border-radius: 12px;
       border: 1px solid #334155; background: #090f20; color: #fff; font-size: 15px;
     }
+    .ans-input:focus { outline: none; border-color: var(--cyan); }
+    .saved-tag {
+      font-size: 12.5px; color: #4ade80; font-weight: 700;
+      background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.35);
+      padding: 6px 12px; border-radius: 8px; display: none;
+    }
+
+    .footer-row {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 10px; margin-top: 22px; padding-top: 14px; border-top: 1px solid #1e293b;
+    }
     .action-btn {
-      padding: 12px 18px; border-radius: 12px; border: none;
-      background: linear-gradient(90deg, #818cf8, #38bdf8); color: #050a18;
+      padding: 11px 18px; border-radius: 12px; border: none;
+      background: linear-gradient(90deg, #38bdf8, #22c55e); color: #050a18;
       font-weight: 800; font-size: 14px; cursor: pointer;
     }
-    .ghost-btn {
-      padding: 12px 14px; border-radius: 12px; border: 1px solid #475569;
-      background: transparent; color: #cbd5e1; font-weight: 700; font-size: 13px; cursor: pointer;
+    .secondary-btn {
+      padding: 11px 16px; border-radius: 12px; border: 1px solid #475569;
+      background: #0b1224; color: #f8fafc; font-weight: 700; font-size: 13.5px; cursor: pointer;
     }
-    .feedback {
-      margin-top: 16px; padding: 13px 15px; border-radius: 12px;
-      font-size: 13.5px; line-height: 1.5; display: none;
+    .secondary-btn:hover { border-color: var(--cyan); }
+
+    /* Result Box */
+    .result-box { text-align: center; padding: 10px 0; }
+    .result-title { font-size: 26px; font-weight: 800; color: var(--cyan); margin: 0 0 8px; }
+    .score-big {
+      font-size: 38px; font-weight: 900; color: #4ade80;
+      margin: 10px 0 6px;
     }
-    .footer-row {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-top: 20px; padding-top: 14px; border-top: 1px solid #1e293b;
+    .result-sub { color: var(--muted); font-size: 14px; margin-bottom: 20px; }
+    .result-actions {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 12px;
+      margin-bottom: 18px;
     }
+
+    /* Responses Review */
+    .review-list { text-align: left; margin-top: 16px; display: none; }
+    .rev-item {
+      background: #090f20; border: 1px solid #1e293b; border-radius: 14px;
+      padding: 14px 16px; margin-bottom: 12px;
+    }
+    .rev-item.ok { border-left: 4px solid var(--green); }
+    .rev-item.bad { border-left: 4px solid var(--rose); }
+    .rev-q { font-weight: 700; font-size: 14.5px; margin-bottom: 8px; }
+    .rev-line { font-size: 13px; margin: 4px 0; color: #cbd5e1; }
+    .rev-exp { font-size: 12.5px; color: #94a3b8; margin-top: 6px; }
+
+    /* Pop-up Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center;
+      padding: 16px; z-index: 999;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #0f172a; border: 1px solid rgba(245, 158, 11, 0.5);
+      border-radius: 18px; padding: 24px; max-width: 380px; width: 100%;
+      text-align: center; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+    .modal-card h3 { margin: 0 0 8px; font-size: 19px; color: #fbbf24; }
+    .modal-card p { margin: 0 0 18px; font-size: 14px; color: #e2e8f0; line-height: 1.45; }
+
     .hidden { display: none; }
   </style>
 </head>
@@ -118,247 +169,402 @@
     <div class="top-bar">
       <div>
         <h1>🧠 GK & Brainteaser Arena</h1>
-        <p>National Parks GK aur Number Sequence puzzles — jab answer dein tab result aayega</p>
+        <p>5–5 questions ke sets • Answer first rule • Result quiz poori hone par</p>
       </div>
-      <div class="stats">
-        <div class="pill">Score: <span id="scoreVal">0</span></div>
-        <div class="pill">Streak: <span id="streakVal">0</span></div>
-      </div>
+      <div class="pill">Set: <span id="setIndicator">Set 1 / 10</span></div>
     </div>
 
     <div class="mode-switch">
-      <button class="mode-btn active" id="btnGk" onclick="switchMode('gk')">🌿 National Parks & GK</button>
-      <button class="mode-btn" id="btnBrain" onclick="switchMode('brain')">🔢 Sequence Brainteaser</button>
+      <button class="mode-btn active" id="btnGk" onclick="switchMode('gk')">🌿 GK & National Parks (50 Qs)</button>
+      <button class="mode-btn" id="btnBrain" onclick="switchMode('brain')">🔢 Sequence Brainteaser (50 Qs)</button>
     </div>
 
-    <!-- GK / NATIONAL PARKS CARD -->
-    <div class="card" id="gkCard">
-      <div class="q-tag" id="gkTag">Indian National Parks & GK</div>
-      <h2 class="q-text" id="gkQuestion"></h2>
-      <div class="options" id="gkOptions"></div>
-      <div class="feedback" id="gkFeedback"></div>
-      <div class="footer-row">
-        <span style="font-size:12.5px; color:#94a3b8;" id="gkProgress"></span>
-        <button class="action-btn" onclick="nextGk()">Agla Sawaal →</button>
+    <!-- GK QUIZ CONTAINER -->
+    <div class="card" id="gkContainer">
+      <div id="gkQuestionView">
+        <div class="q-header-line">
+          <span class="q-num-badge" id="gkQNum">Q1</span>
+          <span id="gkStepText">Question 1 of 5</span>
+        </div>
+        <h2 class="q-text" id="gkQText"></h2>
+        <div class="options" id="gkOpts"></div>
+        <div class="footer-row">
+          <span style="font-size:12.5px; color:#94a3b8;">Result 5 sawalon ke baad aayega</span>
+          <button class="action-btn" onclick="handleNext('gk')">Agla Sawaal →</button>
+        </div>
+      </div>
+
+      <div id="gkResultView" class="result-box hidden">
+        <h2 class="result-title">Your Result</h2>
+        <div class="score-big" id="gkScoreBig">0 / 5</div>
+        <div class="result-sub" id="gkResultSub"></div>
+        <div class="result-actions">
+          <button class="secondary-btn" onclick="toggleReview('gk')">Check Your Responses</button>
+          <button class="secondary-btn" onclick="againQuiz('gk')">Again</button>
+          <button class="action-btn" onclick="newQuiz('gk')">New Quiz</button>
+        </div>
+        <div class="review-list" id="gkReviewList"></div>
       </div>
     </div>
 
-    <!-- BRAINTEASER CARD -->
-    <div class="card hidden" id="brainCard">
-      <div class="q-tag">Number & Logic Pattern</div>
-      <h2 class="q-text">Is sequence mein agla number kya aayega?</h2>
-      <div class="seq-box" id="seqDisplay"></div>
-      <div class="input-row">
-        <input type="number" class="ans-input" id="seqInput" placeholder="Apna jawab likhein..." />
-        <button class="action-btn" onclick="checkSeq()">Check Answer</button>
-        <button class="ghost-btn" onclick="showHint()">💡 Hint</button>
+    <!-- BRAINTEASER QUIZ CONTAINER -->
+    <div class="card hidden" id="brainContainer">
+      <div id="brainQuestionView">
+        <div class="q-header-line">
+          <span class="q-num-badge" id="brainQNum">Q1</span>
+          <span id="brainStepText">Question 1 of 5</span>
+        </div>
+        <h2 class="q-text">Is sequence mein agla number kya aayega?</h2>
+        <div class="seq-box" id="seqBox"></div>
+        <div class="input-row">
+          <input type="number" class="ans-input" id="seqInput" placeholder="Apna number likhein..." oninput="onSeqInput()" />
+          <span class="saved-tag" id="seqSavedTag">✓ Answer Recorded</span>
+        </div>
+        <div class="footer-row">
+          <span style="font-size:12.5px; color:#94a3b8;">Result 5 sawalon ke baad aayega</span>
+          <button class="action-btn" onclick="handleNext('brain')">Agla Sawaal →</button>
+        </div>
       </div>
-      <div class="feedback" id="brainFeedback"></div>
-      <div class="footer-row">
-        <span style="font-size:12.5px; color:#94a3b8;">Pattern logic samjhein aur solve karein</span>
-        <button class="action-btn" onclick="newPuzzle()">Nayi Puzzle →</button>
+
+      <div id="brainResultView" class="result-box hidden">
+        <h2 class="result-title">Your Result</h2>
+        <div class="score-big" id="brainScoreBig">0 / 5</div>
+        <div class="result-sub" id="brainResultSub"></div>
+        <div class="result-actions">
+          <button class="secondary-btn" onclick="toggleReview('brain')">Check Your Responses</button>
+          <button class="secondary-btn" onclick="againQuiz('brain')">Again</button>
+          <button class="action-btn" onclick="newQuiz('brain')">New Quiz</button>
+        </div>
+        <div class="review-list" id="brainReviewList"></div>
       </div>
     </div>
   </div>
 
+  <!-- ANSWER FIRST POP-UP -->
+  <div class="modal-backdrop" id="answerModal">
+    <div class="modal-card">
+      <h3>⚠️ Answer first!</h3>
+      <p>Agle sawal par jaane se pehle is question ka answer dein.</p>
+      <button class="action-btn" onclick="closeModal()">Theek Hai</button>
+    </div>
+  </div>
+
   <script>
-    let score = 0;
-    let streak = 0;
-    let gkIndex = 0;
-    let answeredGk = false;
-    let currentPuzzle = null;
+    // 50 GK, Indian National Parks & General Studies Questions (10 sets of 5)
+    const gkBank = [
+      { q: "Jim Corbett National Park kis rajya mein sthit hai aur yeh kis jaanwar ke liye famous hai?", opts: ["Uttarakhand • Bengal Tiger", "Rajasthan • Asiatic Lion", "Assam • One-Horned Rhino", "Gujarat • Wild Ass"], ans: 0, exp: "Jim Corbett National Park Uttarakhand mein hai aur Bengal Tiger ke liye prasiddh hai." },
+      { q: "Kaziranga National Park mukhya roop se kis ke liye jaana jata hai?", opts: ["Snow Leopard", "One-Horned Rhinoceros", "Olive Ridley Turtle", "Hangul"], ans: 1, exp: "Kaziranga National Park (Assam) One-Horned Rhinoceros ke liye famous hai." },
+      { q: "Gir National Park kis ke natural habitat ke liye jaana jata hai?", opts: ["Asiatic Lion", "Red Panda", "Nilgiri Tahr", "Great Indian Bustard"], ans: 0, exp: "Gujarat ka Gir National Park Asiatic Lion ka natural habitat hai." },
+      { q: "Kanha aur Bandhavgarh National Parks kis rajya mein hain?", opts: ["Madhya Pradesh", "Maharashtra", "Odisha", "Karnataka"], ans: 0, exp: "Kanha aur Bandhavgarh dono Madhya Pradesh mein sthit hain." },
+      { q: "Bharat ki Pehli Panchvarshiya Yojana (First Five-Year Plan, 1951–56) ka mukhya focus kis par tha?", opts: ["Heavy Industries", "Agriculture & Irrigation", "IT & Telecom", "Space"], ans: 1, exp: "First Five-Year Plan ka mukhya focus Agriculture aur sinchai (irrigation) par tha." },
 
-    const gkQuestions = [
-      {
-        tag: "National Parks • Uttarakhand",
-        q: "Jim Corbett National Park kis rajya mein sthit hai aur yeh kis jaanwar ke liye famous hai?",
-        opts: [
-          "Uttarakhand • Bengal Tiger",
-          "Rajasthan • Asiatic Lion",
-          "Assam • One-Horned Rhino",
-          "Gujarat • Wild Ass"
-        ],
-        ans: 0,
-        exp: "Jim Corbett National Park Uttarakhand mein hai aur Project Tiger ke tahat Bengal Tiger ke liye jaana jata hai."
-      },
-      {
-        tag: "National Parks • Assam",
-        q: "Kaziranga National Park mukhya roop se kis ke liye prasiddh hai?",
-        opts: [
-          "Snow Leopard",
-          "One-Horned Rhinoceros (Ek-Singha Gainda)",
-          "Olive Ridley Turtle",
-          "Hangul Deer"
-        ],
-        ans: 1,
-        exp: "Kaziranga National Park (Assam) duniya mein One-Horned Rhinoceros ki sabse badi aabadi ke liye famous hai."
-      },
-      {
-        tag: "National Parks • Gujarat",
-        q: "Gir National Park kis ke akela natural habitat (praakritik aawaas) hone ke liye jaana jata hai?",
-        opts: [
-          "Asiatic Lion (Babbar Sher)",
-          "Red Panda",
-          "Nilgiri Tahr",
-          "Great Indian Bustard"
-        ],
-        ans: 0,
-        exp: "Gujarat ka Gir Forest National Park Asiatic Lion ka ekmatra praakritik aawaas hai."
-      },
-      {
-        tag: "National Parks • Madhya Pradesh",
-        q: "Kanha aur Bandhavgarh National Parks kis rajya mein aate hain?",
-        opts: [
-          "Madhya Pradesh",
-          "Maharashtra",
-          "Odisha",
-          "Karnataka"
-        ],
-        ans: 0,
-        exp: "Kanha, Bandhavgarh, Pench aur Satpura — yeh sabhi Madhya Pradesh ke famous National Parks hain."
-      },
-      {
-        tag: "General Studies • Five-Year Plans",
-        q: "Bharat ki Pehli Panchvarshiya Yojana (First Five-Year Plan, 1951–1956) ka mukhya focus kis par tha?",
-        opts: [
-          "Heavy Industries & Steel",
-          "Agriculture (Krishi) & Irrigation",
-          "Information Technology",
-          "Space Exploration"
-        ],
-        ans: 1,
-        exp: "First Five-Year Plan (Harrod-Domar model par aadharit) ka main focus Agriculture aur sinchai (irrigation) par tha."
-      }
+      { q: "Hemis National Park (Ladakh) kis ke liye sabse zyada prasiddh hai?", opts: ["Snow Leopard", "Asiatic Elephant", "Swamp Deer", "Gharial"], ans: 0, exp: "Hemis National Park Snow Leopard ke liye jaana jata hai." },
+      { q: "Keibul Lamjao National Park (Manipur) ki sabse khaas visheshata kya hai?", opts: ["Duniya ka ekmatra Floating National Park", "Sabse gehra canyon", "Sabse bada desert park", "Coral island park"], ans: 0, exp: "Keibul Lamjao Loktak lake par sthit duniya ka ekmatra floating national park hai (Sangai deer ke liye famous)." },
+      { q: "Khangchendzonga National Park kis rajya mein hai aur ise kaisa UNESCO site maana jata hai?", opts: ["Sikkim • Mixed Heritage Site", "Himachal Pradesh • Cultural Site", "Arunachal Pradesh • Natural Site", "Nagaland • Biosphere Site"], ans: 0, exp: "Sikkim ka Khangchendzonga National Park India ki Mixed UNESCO World Heritage Site hai." },
+      { q: "Sundarbans National Park kis rajya mein hai aur kis ecosystem ke liye famous hai?", opts: ["West Bengal • Mangrove & Royal Bengal Tiger", "Andhra Pradesh • Dry Deciduous", "Tamil Nadu • Shola Forest", "Goa • Tropical Evergreen"], ans: 0, exp: "Sundarbans West Bengal mein mangrove forests aur Royal Bengal Tiger ke liye famous hai." },
+      { q: "Second Five-Year Plan (1956–61) kis model par aadharit thi?", opts: ["Mahalanobis Model", "Harrod-Domar Model", "Gadgil Formula", "Bombay Plan"], ans: 0, exp: "Second Five-Year Plan P.C. Mahalanobis model par aadharit thi aur heavy industries par zor diya gaya tha." },
+
+      { q: "Kuno National Park kis rajya mein sthit hai?", opts: ["Madhya Pradesh", "Rajasthan", "Chhattisgarh", "Jharkhand"], ans: 0, exp: "Kuno National Park Madhya Pradesh mein sthit hai." },
+      { q: "Assam ke do naye National Parks kaunse ghoshit kiye gaye the?", opts: ["Raimona aur Dihing Patkai", "Nameri aur Orang", "Manas aur Dibru-Saikhowa", "Balpakram aur Nokrek"], ans: 0, exp: "Raimona National Park aur Dihing Patkai National Park Assam ke naye national parks mein shaamil hain." },
+      { q: "Keoladeo Ghana National Park kis rajya mein hai?", opts: ["Rajasthan", "Haryana", "Punjab", "Bihar"], ans: 0, exp: "Keoladeo National Park (Bharatpur) Rajasthan mein sthit hai." },
+      { q: "Manas National Park kis rajya mein sthit hai?", opts: ["Assam", "Meghalaya", "Tripura", "Mizoram"], ans: 0, exp: "Manas National Park Assam mein sthit hai." },
+      { q: "Garibi Hatao ka naara kis Panchvarshiya Yojana se juda hai?", opts: ["Fifth Five-Year Plan", "Second Five-Year Plan", "First Five-Year Plan", "Third Five-Year Plan"], ans: 0, exp: "Fifth Five-Year Plan (1974–78) ke dauran 'Garibi Hatao' ka focus diya gaya tha." },
+
+      { q: "Periyar National Park kis rajya mein hai?", opts: ["Kerala", "Karnataka", "Tamil Nadu", "Telangana"], ans: 0, exp: "Periyar National Park Kerala mein sthit hai." },
+      { q: "Bandipur aur Nagarhole National Parks kis rajya mein hain?", opts: ["Karnataka", "Kerala", "Andhra Pradesh", "Maharashtra"], ans: 0, exp: "Bandipur aur Nagarhole dono Karnataka mein sthit hain." },
+      { q: "Simlipal National Park kis rajya mein sthit hai?", opts: ["Odisha", "West Bengal", "Bihar", "Madhya Pradesh"], ans: 0, exp: "Simlipal National Park Odisha mein sthit hai." },
+      { q: "Tadoba Andhari National Park kis rajya mein hai?", opts: ["Maharashtra", "Gujarat", "Madhya Pradesh", "Rajasthan"], ans: 0, exp: "Tadoba Andhari National Park Maharashtra mein sthit hai." },
+      { q: "Planning Commission (Yojana Aayog) ki sthapna kab hui thi?", opts: ["1950", "1947", "1956", "1962"], ans: 0, exp: "Planning Commission ki sthapna 15 March 1950 ko hui thi." },
+
+      { q: "Ranthambore National Park kis rajya mein sthit hai?", opts: ["Rajasthan", "Madhya Pradesh", "Gujarat", "Haryana"], ans: 0, exp: "Ranthambore National Park Rajasthan ke Sawai Madhopur mein hai." },
+      { q: "Dudhwa National Park kis rajya mein sthit hai?", opts: ["Uttar Pradesh", "Uttarakhand", "Bihar", "Madhya Pradesh"], ans: 0, exp: "Dudhwa National Park Uttar Pradesh mein sthit hai." },
+      { q: "Valmiki National Park kis rajya mein sthit hai?", opts: ["Bihar", "Jharkhand", "Uttar Pradesh", "West Bengal"], ans: 0, exp: "Valmiki National Park Bihar ke West Champaran mein hai." },
+      { q: "Betla National Park kis rajya mein sthit hai?", opts: ["Jharkhand", "Odisha", "Chhattisgarh", "Bihar"], ans: 0, exp: "Betla National Park Jharkhand mein sthit hai." },
+      { q: "NITI Aayog ne Planning Commission ki jagah kab li?", opts: ["1 January 2015", "15 August 2014", "26 January 2016", "1 April 2014"], ans: 0, exp: "NITI Aayog 1 January 2015 ko astitva mein aaya." },
+
+      { q: "Dachigam National Park kis jaanwar ke liye famous hai?", opts: ["Hangul (Kashmir Stag)", "Red Panda", "Asiatic Lion", "Chinkara"], ans: 0, exp: "Dachigam National Park Hangul (Kashmir Stag) ke liye famous hai." },
+      { q: "Pin Valley National Park kis rajya mein hai?", opts: ["Himachal Pradesh", "Uttarakhand", "Jammu & Kashmir", "Sikkim"], ans: 0, exp: "Pin Valley National Park Himachal Pradesh mein sthit hai." },
+      { q: "Great Himalayan National Park kis rajya mein hai?", opts: ["Himachal Pradesh", "Uttarakhand", "Sikkim", "Arunachal Pradesh"], ans: 0, exp: "Great Himalayan National Park Himachal Pradesh mein sthit hai." },
+      { q: "Namdapha National Park kis rajya mein hai?", opts: ["Arunachal Pradesh", "Assam", "Nagaland", "Manipur"], ans: 0, exp: "Namdapha National Park Arunachal Pradesh mein sthit hai." },
+      { q: "Rolling Plan ki avdharna kis yojana ke baad aayi thi?", opts: ["Fifth Five-Year Plan", "First Five-Year Plan", "Third Five-Year Plan", "Eighth Five-Year Plan"], ans: 0, exp: "Fifth Five-Year Plan ke baad Rolling Plan ka concept aaya tha." },
+
+      { q: "Silent Valley National Park kis rajya mein hai?", opts: ["Kerala", "Tamil Nadu", "Karnataka", "Goa"], ans: 0, exp: "Silent Valley National Park Kerala ke Palakkad mein hai." },
+      { q: "Mudumalai aur Guindy National Parks kis rajya mein hain?", opts: ["Tamil Nadu", "Kerala", "Karnataka", "Andhra Pradesh"], ans: 0, exp: "Mudumalai aur Guindy National Parks Tamil Nadu mein sthit hain." },
+      { q: "Blackbuck (Velavadar) National Park kis rajya mein hai?", opts: ["Gujarat", "Rajasthan", "Haryana", "Punjab"], ans: 0, exp: "Blackbuck National Park (Velavadar) Gujarat mein sthit hai." },
+      { q: "Marine (Gulf of Kutch) National Park kis rajya mein hai?", opts: ["Gujarat", "Maharashtra", "Goa", "Odisha"], ans: 0, exp: "Marine National Park (Gulf of Kutch) Gujarat mein sthit hai." },
+      { q: "Eighth Five-Year Plan (1992–97) mein sabse zyada mahatva kis cheez ko diya gaya?", opts: ["Human Resource Development", "Heavy Steel Plants", "Canal Irrigation Only", "Space Only"], ans: 0, exp: "Eighth Five-Year Plan mein Human Resource Development par vishesh zor diya gaya." },
+
+      { q: "Bhitarkanika National Park kis ke liye famous hai?", opts: ["Saltwater Crocodile & Mangroves", "Snow Leopard", "Desert Fox", "Wild Ass"], ans: 0, exp: "Bhitarkanika (Odisha) Saltwater Crocodile aur mangrove ecosystem ke liye famous hai." },
+      { q: "Indravati National Park kis rajya mein hai?", opts: ["Chhattisgarh", "Madhya Pradesh", "Odisha", "Jharkhand"], ans: 0, exp: "Indravati National Park Chhattisgarh mein sthit hai." },
+      { q: "Kanger Valley National Park kis rajya mein hai?", opts: ["Chhattisgarh", "Jharkhand", "Odisha", "Bihar"], ans: 0, exp: "Kanger Valley National Park Chhattisgarh mein sthit hai." },
+      { q: "Mollem National Park kis rajya mein hai?", opts: ["Goa", "Karnataka", "Maharashtra", "Kerala"], ans: 0, exp: "Bhagwan Mahavir / Mollem National Park Goa mein sthit hai." },
+      { q: "Twelfth Five-Year Plan (2012–17) ka main theme kya tha?", opts: ["Faster, Sustainable and More Inclusive Growth", "Rapid Heavy Industry Only", "Green Revolution Phase-1", "Self-Reliance Only"], ans: 0, exp: "12th Five-Year Plan ka theme Faster, Sustainable and More Inclusive Growth tha." },
+
+      { q: "Sariska Tiger Reserve / National Park kis rajya mein hai?", opts: ["Rajasthan", "Gujarat", "Haryana", "MP"], ans: 0, exp: "Sariska Rajasthan ke Alwar mein sthit hai." },
+      { q: "Mukundra Hills National Park kis rajya mein hai?", opts: ["Rajasthan", "Madhya Pradesh", "Gujarat", "UP"], ans: 0, exp: "Mukundra Hills National Park Rajasthan mein sthit hai." },
+      { q: "Panna aur Sanjay National Parks kis rajya mein hain?", opts: ["Madhya Pradesh", "Chhattisgarh", "Rajasthan", "Bihar"], ans: 0, exp: "Panna aur Sanjay National Parks Madhya Pradesh mein hain." },
+      { q: "Kalesar National Park kis rajya mein hai?", opts: ["Haryana", "Punjab", "Himachal Pradesh", "Rajasthan"], ans: 0, exp: "Kalesar National Park Haryana mein sthit hai." },
+      { q: "National Development Council (NDC) ka chairman kaun hota hai?", opts: ["Prime Minister", "President", "Finance Minister", "RBI Governor"], ans: 0, exp: "National Development Council (NDC) ke chairman Prime Minister hote hain." },
+
+      { q: "Buxa aur Gorumara National Parks kis rajya mein hain?", opts: ["West Bengal", "Assam", "Sikkim", "Odisha"], ans: 0, exp: "Buxa aur Gorumara National Parks West Bengal mein hain." },
+      { q: "Singalila aur Neora Valley National Parks kis rajya mein hain?", opts: ["West Bengal", "Sikkim", "Arunachal Pradesh", "Assam"], ans: 0, exp: "Singalila aur Neora Valley National Parks West Bengal mein hain." },
+      { q: "Nokrek aur Balpakram National Parks kis rajya mein hain?", opts: ["Meghalaya", "Assam", "Tripura", "Mizoram"], ans: 0, exp: "Nokrek aur Balpakram National Parks Meghalaya mein hain." },
+      { q: "Murlen aur Phawngpui National Parks kis rajya mein hain?", opts: ["Mizoram", "Manipur", "Tripura", "Nagaland"], ans: 0, exp: "Murlen aur Phawngpui National Parks Mizoram mein hain." },
+      { q: "Bharat mein Project Tiger ki shuruat kis varsh mein hui thi?", opts: ["1973", "1969", "1980", "1985"], ans: 0, exp: "Project Tiger ki shuruat 1973 mein hui thi." }
     ];
 
-    const puzzles = [
-      { seq: "2, 6, 12, 20, 30, ?", ans: 42, hint: "Har step mein +4, +6, +8, +10... jud raha hai (ya n × (n+1)).", exp: "2(+4)6(+6)12(+8)20(+10)30(+12) = 42." },
-      { seq: "3, 9, 27, 81, ?", ans: 243, hint: "Har agla number pichhle number ka 3 guna (×3) hai.", exp: "81 × 3 = 243." },
-      { seq: "1, 4, 9, 16, 25, ?", ans: 36, hint: "Yeh natural numbers ke squares (1², 2², 3²...) hain.", exp: "6² = 36." },
-      { seq: "5, 11, 23, 47, ?", ans: 95, hint: "Pichhle number ko 2 se guna karke +1 joda gaya hai.", exp: "(47 × 2) + 1 = 95." },
-      { seq: "100, 91, 82, 73, ?", ans: 64, hint: "Har baar 9 kam ho raha hai.", exp: "73 - 9 = 64." }
+    // 50 Number Sequence Brainteaser Questions (10 sets of 5)
+    const brainBank = [
+      { seq: "2, 6, 12, 20, 30, ?", ans: 42, exp: "Difference +4, +6, +8, +10, +12 badh raha hai (30 + 12 = 42)." },
+      { seq: "3, 9, 27, 81, ?", ans: 243, exp: "Har number mein ×3 ho raha hai (81 × 3 = 243)." },
+      { seq: "1, 4, 9, 16, 25, ?", ans: 36, exp: "Natural squares 1², 2², 3², 4², 5², 6² = 36." },
+      { seq: "5, 11, 23, 47, ?", ans: 95, exp: "Har baar (×2 + 1) ho raha hai: (47 × 2) + 1 = 95." },
+      { seq: "100, 91, 82, 73, ?", ans: 64, exp: "Har step mein -9 ho raha hai (73 - 9 = 64)." },
+
+      { seq: "2, 3, 5, 7, 11, ?", ans: 13, exp: "Prime numbers ki series hai; 11 ke baad agla prime 13 hai." },
+      { seq: "1, 8, 27, 64, ?", ans: 125, exp: "Cubes ki series: 1³, 2³, 3³, 4³, 5³ = 125." },
+      { seq: "4, 7, 12, 19, 28, ?", ans: 39, exp: "Odd numbers +3, +5, +7, +9, +11 jud rahe hain (28 + 11 = 39)." },
+      { seq: "10, 20, 40, 80, ?", ans: 160, exp: "Har baar ×2 ho raha hai (80 × 2 = 160)." },
+      { seq: "1, 1, 2, 3, 5, 8, ?", ans: 13, exp: "Fibonacci series: pichhle do numbers ka sum (5 + 8 = 13)." },
+
+      { seq: "7, 14, 28, 56, ?", ans: 112, exp: "Har step mein ×2 ho raha hai (56 × 2 = 112)." },
+      { seq: "6, 11, 21, 36, 56, ?", ans: 81, exp: "Difference +5, +10, +15, +20, +25 badh raha hai (56 + 25 = 81)." },
+      { seq: "121, 100, 81, 64, ?", ans: 49, exp: "Decreasing squares: 11², 10², 9², 8², 7² = 49." },
+      { seq: "2, 5, 10, 17, 26, ?", ans: 37, exp: "n² + 1 pattern (1²+1, 2²+1... 6²+1 = 37)." },
+      { seq: "80, 40, 20, 10, ?", ans: 5, exp: "Har baar ÷2 ho raha hai (10 ÷ 2 = 5)." },
+
+      { seq: "13, 17, 19, 23, 29, ?", ans: 31, exp: "Consecutive prime numbers ki series hai (29 ke baad 31)." },
+      { seq: "3, 8, 18, 38, 78, ?", ans: 158, exp: "Har step mein (×2 + 2) ho raha hai: (78 × 2) + 2 = 158." },
+      { seq: "12, 24, 48, 96, ?", ans: 192, exp: "Har baar ×2 ho raha hai (96 × 2 = 192)." },
+      { seq: "2, 9, 28, 65, ?", ans: 126, exp: "n³ + 1 pattern: 1³+1=2, 2³+1=9, 3³+1=28, 4³+1=65, 5³+1=126." },
+      { seq: "50, 45, 40, 35, ?", ans: 30, exp: "Har baar -5 ho raha hai (35 - 5 = 30)." },
+
+      { seq: "1, 3, 7, 15, 31, ?", ans: 63, exp: "Har baar (×2 + 1) ho raha hai: (31 × 2) + 1 = 63." },
+      { seq: "4, 16, 36, 64, ?", ans: 100, exp: "Even squares: 2², 4², 6², 8², 10² = 100." },
+      { seq: "9, 12, 18, 27, 39, ?", ans: 54, exp: "Difference +3, +6, +9, +12, +15 jud raha hai (39 + 15 = 54)." },
+      { seq: "216, 125, 64, 27, ?", ans: 8, exp: "Decreasing cubes: 6³, 5³, 4³, 3³, 2³ = 8." },
+      { seq: "6, 13, 27, 55, ?", ans: 111, exp: "Har step mein (×2 + 1): (55 × 2) + 1 = 111." },
+
+      { seq: "11, 22, 33, 44, ?", ans: 55, exp: "11 ka table chal raha hai (11 × 5 = 55)." },
+      { seq: "2, 4, 8, 16, 32, ?", ans: 64, exp: "Powers of 2: 2⁶ = 64." },
+      { seq: "15, 30, 45, 60, ?", ans: 75, exp: "15 ka table chal raha hai (15 × 5 = 75)." },
+      { seq: "3, 6, 11, 18, 27, ?", ans: 38, exp: "Difference +3, +5, +7, +9, +11 badh raha hai (27 + 11 = 38)." },
+      { seq: "144, 121, 100, 81, ?", ans: 64, exp: "12², 11², 10², 9², 8² = 64." },
+
+      { seq: "1, 5, 13, 29, 61, ?", ans: 125, exp: "Har baar (×2 + 3) ho raha hai: (61 × 2) + 3 = 125." },
+      { seq: "4, 9, 19, 39, 79, ?", ans: 159, exp: "Har baar (×2 + 1) ho raha hai: (79 × 2) + 1 = 159." },
+      { seq: "25, 36, 49, 64, ?", ans: 81, exp: "5², 6², 7², 8², 9² = 81." },
+      { seq: "8, 15, 22, 29, ?", ans: 36, exp: "Har baar +7 ho raha hai (29 + 7 = 36)." },
+      { seq: "3, 12, 48, 192, ?", ans: 768, exp: "Har baar ×4 ho raha hai (192 × 4 = 768)." },
+
+      { seq: "10, 13, 17, 22, 28, ?", ans: 35, exp: "Difference +3, +4, +5, +6, +7 jud raha hai (28 + 7 = 35)." },
+      { seq: "1, 2, 6, 24, 120, ?", ans: 720, exp: "Factorials: 1!, 2!, 3!, 4!, 5!, 6! = 720." },
+      { seq: "90, 81, 72, 63, ?", ans: 54, exp: "Har step mein -9 ho raha hai (63 - 9 = 54)." },
+      { seq: "5, 10, 20, 35, 55, ?", ans: 80, exp: "Difference +5, +10, +15, +20, +25 badh raha hai (55 + 25 = 80)." },
+      { seq: "7, 10, 16, 25, 37, ?", ans: 52, exp: "Difference +3, +6, +9, +12, +15 jud raha hai (37 + 15 = 52)." },
+
+      { seq: "2, 7, 17, 37, 77, ?", ans: 157, exp: "Har baar (×2 + 3) ho raha hai: (77 × 2) + 3 = 157." },
+      { seq: "16, 25, 36, 49, ?", ans: 64, exp: "4², 5², 6², 7², 8² = 64." },
+      { seq: "45, 38, 31, 24, ?", ans: 17, exp: "Har step mein -7 ho raha hai (24 - 7 = 17)." },
+      { seq: "1, 6, 15, 28, 45, ?", ans: 66, exp: "Difference +5, +9, +13, +17, +21 (+4 each time): 45 + 21 = 66." },
+      { seq: "6, 18, 54, 162, ?", ans: 486, exp: "Har baar ×3 ho raha hai (162 × 3 = 486)." },
+
+      { seq: "12, 15, 21, 30, 42, ?", ans: 57, exp: "Difference +3, +6, +9, +12, +15 jud raha hai (42 + 15 = 57)." },
+      { seq: "4, 8, 12, 16, 20, ?", ans: 24, exp: "4 ka table chal raha hai (4 × 6 = 24)." },
+      { seq: "2, 10, 30, 68, ?", ans: 130, exp: "n³ + n pattern: 1³+1=2, 2³+2=10, 3³+3=30, 4³+4=68, 5³+5=130." },
+      { seq: "81, 27, 9, 3, ?", ans: 1, exp: "Har step mein ÷3 ho raha hai (3 ÷ 3 = 1)." },
+      { seq: "14, 28, 42, 56, ?", ans: 70, exp: "14 ka table chal raha hai (14 × 5 = 70)." }
     ];
 
-    function updateStats() {
-      document.getElementById('scoreVal').innerText = score;
-      document.getElementById('streakVal').innerText = streak;
+    const state = {
+      mode: 'gk',
+      gk: { setIdx: 0, qIdx: 0, answers: [null, null, null, null, null] },
+      brain: { setIdx: 0, qIdx: 0, answers: [null, null, null, null, null] }
+    };
+
+    function getSetQuestions(type, setIdx) {
+      const bank = type === 'gk' ? gkBank : brainBank;
+      const start = (setIdx * 5) % bank.length;
+      return bank.slice(start, start + 5);
+    }
+
+    function updateHeaderBadge() {
+      const s = state[state.mode];
+      const totalSets = 10;
+      const currentSetNum = (s.setIdx % totalSets) + 1;
+      document.getElementById('setIndicator').innerText = `Set ${currentSetNum} / ${totalSets}`;
     }
 
     function switchMode(m) {
+      state.mode = m;
       document.getElementById('btnGk').classList.toggle('active', m === 'gk');
       document.getElementById('btnBrain').classList.toggle('active', m === 'brain');
-      document.getElementById('gkCard').classList.toggle('hidden', m !== 'gk');
-      document.getElementById('brainCard').classList.toggle('hidden', m !== 'brain');
-      if (m === 'brain' && !currentPuzzle) newPuzzle();
+      document.getElementById('gkContainer').classList.toggle('hidden', m !== 'gk');
+      document.getElementById('brainContainer').classList.toggle('hidden', m !== 'brain');
+      updateHeaderBadge();
+      renderCurrent(m);
     }
 
-    function renderGk() {
-      answeredGk = false;
-      const item = gkQuestions[gkIndex % gkQuestions.length];
-      document.getElementById('gkTag').innerText = item.tag;
-      document.getElementById('gkQuestion').innerText = item.q;
-      document.getElementById('gkProgress').innerText = `Sawaal ${(gkIndex % gkQuestions.length) + 1} of ${gkQuestions.length}`;
+    function renderCurrent(type) {
+      const s = state[type];
+      const qs = getSetQuestions(type, s.setIdx);
 
-      const fb = document.getElementById('gkFeedback');
-      fb.style.display = 'none';
-
-      const optContainer = document.getElementById('gkOptions');
-      optContainer.innerHTML = '';
-      item.opts.forEach((optText, idx) => {
-        const btn = document.createElement('button');
-        btn.className = 'opt-btn';
-        btn.innerText = optText;
-        btn.onclick = () => selectGkOption(idx, btn, item);
-        optContainer.appendChild(btn);
-      });
-    }
-
-    function selectGkOption(idx, btn, item) {
-      if (answeredGk) return;
-      answeredGk = true;
-
-      const allBtns = document.querySelectorAll('#gkOptions .opt-btn');
-      allBtns.forEach((b, i) => {
-        if (i === item.ans) b.classList.add('correct');
-      });
-
-      const fb = document.getElementById('gkFeedback');
-      fb.style.display = 'block';
-      if (idx === item.ans) {
-        score += 10;
-        streak += 1;
-        fb.style.background = 'rgba(34, 197, 94, 0.14)';
-        fb.style.border = '1px solid rgba(34, 197, 94, 0.4)';
-        fb.style.color = '#86efac';
-        fb.innerText = '✅ Sahi Jawaab! (+10) — ' + item.exp;
-      } else {
-        btn.classList.add('wrong');
-        streak = 0;
-        fb.style.background = 'rgba(244, 63, 94, 0.14)';
-        fb.style.border = '1px solid rgba(244, 63, 94, 0.4)';
-        fb.style.color = '#fda4af';
-        fb.innerText = '❌ Galat Jawaab. — ' + item.exp;
-      }
-      updateStats();
-    }
-
-    function nextGk() {
-      gkIndex += 1;
-      renderGk();
-    }
-
-    function newPuzzle() {
-      const idx = Math.floor(Math.random() * puzzles.length);
-      currentPuzzle = puzzles[idx];
-      document.getElementById('seqDisplay').innerText = currentPuzzle.seq;
-      document.getElementById('seqInput').value = '';
-      const fb = document.getElementById('brainFeedback');
-      fb.style.display = 'none';
-    }
-
-    function showHint() {
-      if (!currentPuzzle) return;
-      const fb = document.getElementById('brainFeedback');
-      fb.style.display = 'block';
-      fb.style.background = 'rgba(245, 158, 11, 0.14)';
-      fb.style.border = '1px solid rgba(245, 158, 11, 0.4)';
-      fb.style.color = '#fcd34d';
-      fb.innerText = '💡 Hint: ' + currentPuzzle.hint;
-    }
-
-    function checkSeq() {
-      if (!currentPuzzle) return;
-      const raw = document.getElementById('seqInput').value.trim();
-      const fb = document.getElementById('brainFeedback');
-      fb.style.display = 'block';
-
-      if (raw === '') {
-        fb.style.background = 'rgba(56, 189, 248, 0.14)';
-        fb.style.border = '1px solid rgba(56, 189, 248, 0.4)';
-        fb.style.color = '#bae6fd';
-        fb.innerText = 'ℹ Pehle box mein apna number likhein, phir Check Answer dabayein.';
+      if (s.qIdx >= 5) {
+        showResult(type, qs);
         return;
       }
 
-      const val = Number(raw);
-      if (val === currentPuzzle.ans) {
-        score += 15;
-        streak += 1;
-        fb.style.background = 'rgba(34, 197, 94, 0.14)';
-        fb.style.border = '1px solid rgba(34, 197, 94, 0.4)';
-        fb.style.color = '#86efac';
-        fb.innerText = '🎉 Bilkul Sahi! (+15) — ' + currentPuzzle.exp;
+      if (type === 'gk') {
+        document.getElementById('gkQuestionView').classList.remove('hidden');
+        document.getElementById('gkResultView').classList.add('hidden');
+        const item = qs[s.qIdx];
+        document.getElementById('gkQNum').innerText = `Q${s.qIdx + 1}`;
+        document.getElementById('gkStepText').innerText = `Question ${s.qIdx + 1} of 5`;
+        document.getElementById('gkQText').innerText = item.q;
+
+        const optsEl = document.getElementById('gkOpts');
+        optsEl.innerHTML = '';
+        item.opts.forEach((txt, idx) => {
+          const btn = document.createElement('button');
+          btn.className = 'opt-btn' + (s.answers[s.qIdx] === idx ? ' selected' : '');
+          btn.innerText = txt;
+          btn.onclick = () => {
+            s.answers[s.qIdx] = idx;
+            optsEl.querySelectorAll('.opt-btn').forEach((b, i) => b.classList.toggle('selected', i === idx));
+          };
+          optsEl.appendChild(btn);
+        });
       } else {
-        streak = 0;
-        fb.style.background = 'rgba(244, 63, 94, 0.14)';
-        fb.style.border = '1px solid rgba(244, 63, 94, 0.4)';
-        fb.style.color = '#fda4af';
-        fb.innerText = '❌ Sahi nahi hai. Logic: ' + currentPuzzle.exp;
+        document.getElementById('brainQuestionView').classList.remove('hidden');
+        document.getElementById('brainResultView').classList.add('hidden');
+        const item = qs[s.qIdx];
+        document.getElementById('brainQNum').innerText = `Q${s.qIdx + 1}`;
+        document.getElementById('brainStepText').innerText = `Question ${s.qIdx + 1} of 5`;
+        document.getElementById('seqBox').innerText = item.seq;
+
+        const inp = document.getElementById('seqInput');
+        const tag = document.getElementById('seqSavedTag');
+        const savedVal = s.answers[s.qIdx];
+        inp.value = savedVal !== null && savedVal !== '' ? savedVal : '';
+        tag.style.display = (savedVal !== null && savedVal !== '') ? 'inline-block' : 'none';
       }
-      updateStats();
     }
 
-    renderGk();
+    function onSeqInput() {
+      const s = state.brain;
+      const raw = document.getElementById('seqInput').value.trim();
+      const tag = document.getElementById('seqSavedTag');
+      if (raw === '') {
+        s.answers[s.qIdx] = null;
+        tag.style.display = 'none';
+      } else {
+        s.answers[s.qIdx] = Number(raw);
+        tag.style.display = 'inline-block';
+      }
+    }
+
+    function handleNext(type) {
+      const s = state[type];
+      const currentAns = s.answers[s.qIdx];
+
+      if (currentAns === null || currentAns === '' || (type === 'brain' && Number.isNaN(currentAns))) {
+        document.getElementById('answerModal').classList.add('open');
+        return;
+      }
+
+      s.qIdx += 1;
+      renderCurrent(type);
+    }
+
+    function closeModal() {
+      document.getElementById('answerModal').classList.remove('open');
+    }
+
+    function showResult(type, qs) {
+      const s = state[type];
+      let score = 0;
+
+      qs.forEach((item, idx) => {
+        if (type === 'gk') {
+          if (s.answers[idx] === item.ans) score += 1;
+        } else {
+          if (Number(s.answers[idx]) === item.ans) score += 1;
+        }
+      });
+
+      if (type === 'gk') {
+        document.getElementById('gkQuestionView').classList.add('hidden');
+        document.getElementById('gkResultView').classList.remove('hidden');
+        document.getElementById('gkScoreBig').innerText = `${score} / 5`;
+        document.getElementById('gkResultSub').innerText =
+          score >= 4 ? "Zabardast! Aapki taiyari strong hai." : score >= 2 ? "Accha attempt! Thodi aur practice se score aur badhega." : "Shuruat ho gayi hai — 'Check Your Responses' se logic dekhein.";
+        document.getElementById('gkReviewList').style.display = 'none';
+      } else {
+        document.getElementById('brainQuestionView').classList.add('hidden');
+        document.getElementById('brainResultView').classList.remove('hidden');
+        document.getElementById('brainScoreBig').innerText = `${score} / 5`;
+        document.getElementById('brainResultSub').innerText =
+          score >= 4 ? "Sharp pattern observation!" : score >= 2 ? "Accha logic! Baaki patterns bhi try karein." : "Koi baat nahi — 'Check Your Responses' mein har sequence ka logic diya hai.";
+        document.getElementById('brainReviewList').style.display = 'none';
+      }
+    }
+
+    function toggleReview(type) {
+      const s = state[type];
+      const qs = getSetQuestions(type, s.setIdx);
+      const listEl = document.getElementById(type === 'gk' ? 'gkReviewList' : 'brainReviewList');
+
+      if (listEl.style.display === 'block') {
+        listEl.style.display = 'none';
+        return;
+      }
+
+      listEl.innerHTML = '';
+      qs.forEach((item, idx) => {
+        const div = document.createElement('div');
+        if (type === 'gk') {
+          const userIdx = s.answers[idx];
+          const isRight = userIdx === item.ans;
+          div.className = 'rev-item ' + (isRight ? 'ok' : 'bad');
+          div.innerHTML = `
+            <div class="rev-q">Q${idx + 1}. ${item.q}</div>
+            <div class="rev-line">Aapka Jawaab: <strong>${userIdx !== null ? item.opts[userIdx] : 'Not Answered'}</strong> ${isRight ? '✅' : '❌'}</div>
+            <div class="rev-line">Sahi Jawaab: <strong style="color:#4ade80;">${item.opts[item.ans]}</strong></div>
+            <div class="rev-exp">${item.exp}</div>
+          `;
+        } else {
+          const userVal = s.answers[idx];
+          const isRight = Number(userVal) === item.ans;
+          div.className = 'rev-item ' + (isRight ? 'ok' : 'bad');
+          div.innerHTML = `
+            <div class="rev-q">Q${idx + 1}. Sequence: ${item.seq}</div>
+            <div class="rev-line">Aapka Jawaab: <strong>${userVal !== null ? userVal : 'Not Answered'}</strong> ${isRight ? '✅' : '❌'}</div>
+            <div class="rev-line">Sahi Jawaab: <strong style="color:#4ade80;">${item.ans}</strong></div>
+            <div class="rev-exp">${item.exp}</div>
+          `;
+        }
+        listEl.appendChild(div);
+      });
+
+      listEl.style.display = 'block';
+    }
+
+    function againQuiz(type) {
+      state[type].qIdx = 0;
+      state[type].answers = [null, null, null, null, null];
+      renderCurrent(type);
+    }
+
+    function newQuiz(type) {
+      state[type].setIdx = (state[type].setIdx + 1) % 10;
+      state[type].qIdx = 0;
+      state[type].answers = [null, null, null, null, null];
+      updateHeaderBadge();
+      renderCurrent(type);
+    }
+
+    updateHeaderBadge();
+    renderCurrent('gk');
   </script>
 </body>
 </html>
